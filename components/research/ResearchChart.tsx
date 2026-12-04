@@ -18,7 +18,7 @@ export function ResearchChart({
     return (
       <div className="rounded-[24px] border border-dashed border-ink/15 bg-white/50 p-8 text-center">
         <p className="text-sm font-medium text-ink">{title}</p>
-        <p className="mt-2 text-sm text-gray">Testing underway</p>
+        <p className="mt-2 text-sm text-gray">No data yet. Results will appear here once testing produces them.</p>
       </div>
     );
   }
