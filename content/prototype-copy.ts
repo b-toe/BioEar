@@ -2,7 +2,7 @@
 // (make_headband_v5.py), so keep the two in step when the design changes.
 
 export const prototypeIntro =
-  "This is what BioEar is built to look like when it's worn: a soft band around the back of the head, a thin hook over each ear, and a small pod resting just in front of the ear that carries sound into bone. Tap a numbered marker to see what each part does.";
+  "This is what BioEar is built to look like when it's worn: a soft band around the back of the head, a thin hook over each ear, and a small pod resting just in front of the ear that carries sound into bone. Drag the model to turn it and see BioEar from any angle, then tap a numbered marker to see what each part does.";
 
 export interface PrototypePart {
   id: string;
@@ -11,8 +11,10 @@ export interface PrototypePart {
   color: "lavender" | "mint" | "peach" | "blue";
   summary: string;
   details: string[];
-  // Marker position on the three-quarter render, as % of the image width / height.
-  spot: { x: number; y: number };
+  // Marker position on the 3D model, in model units (1 unit = 10 cm; x right, y up, z back).
+  anchor: [number, number, number];
+  // Camera angle around the head (degrees, 0 = facing the face, 90 = right side) that shows the part best.
+  view: number;
 }
 
 export const prototypeParts: PrototypePart[] = [
@@ -29,7 +31,8 @@ export const prototypeParts: PrototypePart[] = [
       "Peaked top so it prints with no supports",
       "Both ends point forward and take the ear hooks",
     ],
-    spot: { x: 11, y: 42 },
+    anchor: [0, 0.72, 1.34],
+    view: 160,
   },
   {
     id: "bay",
@@ -43,7 +46,8 @@ export const prototypeParts: PrototypePart[] = [
       "Weight sits at the back of the head instead of on the ears",
       "Wires run forward through the ear hooks to each pod",
     ],
-    spot: { x: 31, y: 13 },
+    anchor: [0.64, 1.27, 0.88],
+    view: 130,
   },
   {
     id: "hook",
@@ -57,7 +61,8 @@ export const prototypeParts: PrototypePart[] = [
       "10 mm square tube with a 6.8 mm channel for the transducer wires",
       "Prints flat on the bed, no supports",
     ],
-    spot: { x: 40, y: 49 },
+    anchor: [0.83, 0.56, -0.04],
+    view: 70,
   },
   {
     id: "pod",
@@ -72,7 +77,8 @@ export const prototypeParts: PrototypePart[] = [
       "Sits 3 mm inside the head line on each side, so the band keeps light pressure on it",
       "A snap-in lid closes the outside of each pod",
     ],
-    spot: { x: 43, y: 73 },
+    anchor: [0.86, 0, -0.15],
+    view: 60,
   },
 ];
 

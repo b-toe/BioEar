@@ -1,32 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { FadeIn } from "@/components/layout/FadeIn";
 import { PrototypeExplorer } from "@/components/bioear/PrototypeExplorer";
 import { prototypeIntro, insideComponents, insideNote, printedParts } from "@/content/prototype-copy";
 import { PROTOTYPE_VERSION } from "@/lib/constants";
-import headbandSide from "@/public/prototype/headband-side.png";
-import headbandBack from "@/public/prototype/headband-back.png";
 
 export const metadata: Metadata = { title: "Prototype — BioEar" };
-
-const VIEWS = [
-  {
-    src: headbandSide,
-    title: "From the side",
-    caption: "The band sits behind and above the ear. The hook arcs over the ear and the pod rests just in front of it.",
-    alt: "Side view of the BioEar headband on a head: the band behind and above the ear, the hook curving over the ear, and the pod in front of the ear.",
-  },
-  {
-    src: headbandBack,
-    title: "From behind",
-    caption: "Most of BioEar lives at the back of the head, where the band has room for the battery and electronics.",
-    alt: "View of the BioEar headband from behind: a wide lavender band wrapping around the back of the head.",
-  },
-];
 
 export default function PrototypePage() {
   return (
@@ -35,23 +16,6 @@ export default function PrototypePage() {
 
       <div className="mt-14">
         <PrototypeExplorer />
-      </div>
-
-      <div className="mt-24">
-        <h2 className="mb-6 text-xl font-semibold text-ink">Two more angles</h2>
-        <div className="grid gap-6 sm:grid-cols-2">
-          {VIEWS.map((v, i) => (
-            <FadeIn key={v.title} delay={i * 80}>
-              <Card className="h-full">
-                <div className="flex items-center justify-center rounded-[18px] bg-cream/80 p-6">
-                  <Image src={v.src} alt={v.alt} className="h-56 w-auto" sizes="(min-width: 640px) 320px, 80vw" />
-                </div>
-                <h3 className="mt-5 text-lg font-semibold text-ink">{v.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray">{v.caption}</p>
-              </Card>
-            </FadeIn>
-          ))}
-        </div>
       </div>
 
       <div className="mt-24">

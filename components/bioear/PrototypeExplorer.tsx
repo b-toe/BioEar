@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils/cn";
 import { prototypeParts } from "@/content/prototype-copy";
-import headbandFront from "@/public/prototype/headband-front.png";
+import { PrototypeViewer } from "@/components/bioear/PrototypeViewer";
 
 const DOT: Record<string, string> = {
   lavender: "bg-lavender",
@@ -13,45 +12,16 @@ const DOT: Record<string, string> = {
   blue: "bg-blue",
 };
 
-// The v5 headband as worn, with numbered markers on each part. Selecting a marker or a list
-// item shows what that part does.
+// The v5 headband as an interactive 3D model, with numbered markers on each part. Selecting a
+// marker or a list item turns the model to that part and shows what it does.
 export function PrototypeExplorer() {
   const [activeId, setActiveId] = useState(prototypeParts[0].id);
   const active = prototypeParts.find((p) => p.id === activeId) ?? prototypeParts[0];
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-      <div className="relative mx-auto w-full max-w-[520px] rounded-[32px] bg-white/60 p-6 sm:p-10">
-        <div className="relative">
-          <Image
-            src={headbandFront}
-            alt="The BioEar v5 headband worn on a head: a lavender band around the back of the head, a mint hook over the right ear, and a peach pod resting just in front of the ear."
-            className="h-auto w-full"
-            sizes="(min-width: 1024px) 460px, 90vw"
-            preload
-          />
-          {prototypeParts.map((p) => {
-            const isActive = p.id === activeId;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setActiveId(p.id)}
-                aria-pressed={isActive}
-                aria-label={`${p.number}. ${p.name}`}
-                className={cn(
-                  "absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-xs font-semibold transition-all duration-300",
-                  isActive
-                    ? "scale-110 border-ink bg-ink text-white shadow-[0_0_0_6px_rgba(32,35,42,0.08)]"
-                    : "border-ink/20 bg-white text-ink hover:border-ink/50"
-                )}
-                style={{ left: `${p.spot.x}%`, top: `${p.spot.y}%` }}
-              >
-                {p.number}
-              </button>
-            );
-          })}
-        </div>
+      <div className="mx-auto w-full max-w-[560px]">
+        <PrototypeViewer parts={prototypeParts} activeId={activeId} onSelect={setActiveId} />
       </div>
 
       <div>
