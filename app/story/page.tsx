@@ -43,7 +43,7 @@ export default function StoryPage() {
           <p className="text-xs font-medium uppercase tracking-wide text-gray">Where it started</p>
           <blockquote className="mt-4 space-y-4 text-lg leading-relaxed text-ink">
             <p>
-              &ldquo;II&rsquo;m hard of hearing, and I&rsquo;ve worn hearing aids for a long time.rsquo;m hard of hearing, and I wear hearing aids. I know what it&rsquo;s
+              &ldquo;I&rsquo;m hard of hearing, and I wear hearing aids. I know what it&rsquo;s
               like to miss part of a conversation, to ask someone to repeat themselves, and to depend on a device
               just to keep up.
             </p>
