@@ -9,7 +9,7 @@ export interface ArtSource {
 export const ART_SOURCES: ArtSource[] = [
   {
     name: "Custom",
-    asset: "All device, signal-path, waveform, and bone-conduction illustrations",
+    asset: "All device, signal-path, waveform, and bone-conduction illustrations, plus the prototype headband renders (generated from the team's own v5 CAD model)",
     sourceUrl: "",
     license: "Original artwork for this project",
     attributionRequired: false,
